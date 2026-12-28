@@ -14,7 +14,9 @@ jobs:
       - name: Fix file locations
         run: |
           mkdir -p app/src/main/java/com/oranje/app
+          mkdir -p app/src/main/assets
           if [ -f OverlayService.java ]; then mv OverlayService.java app/src/main/java/com/oranje/app/OverlayService.java; fi
+          for f in IMG-*.jpg; do if [ -f "$f" ]; then cp "$f" app/src/main/assets/oranje.jpg; fi; done
           find . -name MainActivity.java -not -path "./app/src/main/java/com/oranje/app/*" -exec mv {} app/src/main/java/com/oranje/app/MainActivity.java \; || true
           find . -type f | sort
 
